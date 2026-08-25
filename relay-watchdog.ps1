@@ -1,7 +1,8 @@
 # Runs the Windows-native proxy relay and self-restarts it if it ever exits.
 # No WSL dependency - runs proxy_relay.ps1 directly.
+# User-agnostic: resolves the install dir from LOCALAPPDATA.
 
-$relayScript = "C:\Users\xiaxuanc\AppData\Local\TypelessProxyRelay\proxy_relay.ps1"
+$relayScript = Join-Path $env:LOCALAPPDATA "TypelessProxyRelay\proxy_relay.ps1"
 
 while ($true) {
     Start-Process powershell.exe `
