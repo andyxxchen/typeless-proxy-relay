@@ -1,5 +1,5 @@
 $taskName    = "TypelessProxyRelay"
-$watchdogPath = "C:\Users\xiaxuanc\AppData\Local\TypelessProxyRelay\relay-watchdog.ps1"
+$watchdogPath = Join-Path $env:LOCALAPPDATA "TypelessProxyRelay\relay-watchdog.ps1"
 
 $action = New-ScheduledTaskAction -Execute "powershell.exe" `
     -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$watchdogPath`""
